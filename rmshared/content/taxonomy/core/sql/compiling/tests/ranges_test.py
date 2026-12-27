@@ -59,7 +59,7 @@ class TestRanges:
         tree_not = ranges_.make_tree_from_ranges(ranges_=[range_], matcher=ranges_.MatchNot())
         compiled_not = list(tree_not.compile())
 
-        assert compiled == ['posts.view_count', '<', '1000']
+        assert compiled == ['posts.view_count', '<=', '1000']
         assert compiled_not == ['posts.view_count', '>=', '1000']
         assert descriptors.get_field_alias.call_args_list == [call(field), call(field)]
 
@@ -76,7 +76,7 @@ class TestRanges:
         tree_not = ranges_.make_tree_from_ranges(ranges_=[range_], matcher=ranges_.MatchNot())
         compiled_not = list(tree_not.compile())
 
-        assert compiled == ['posts.popularity_score', '>', '500']
+        assert compiled == ['posts.popularity_score', '>=', '500']
         assert compiled_not == ['posts.popularity_score', '<=', '500']
         assert descriptors.get_field_alias.call_args_list == [call(field), call(field)]
 
@@ -98,8 +98,8 @@ class TestRanges:
         assert compiled == [
             '(',
                       'posts.created_at', 'BETWEEN', "'2024-01-01'", 'AND', "'2024-12-31'",
-                'OR', 'posts.view_count', '<', '1000',
-                'OR', 'posts.popularity_score', '>', '500',
+                'OR', 'posts.view_count', '<=', '1000',
+                'OR', 'posts.popularity_score', '>=', '500',
             ')'
         ]
         assert descriptors.get_field_alias.call_args_list == [call(created_field), call(view_field), call(score_field)]

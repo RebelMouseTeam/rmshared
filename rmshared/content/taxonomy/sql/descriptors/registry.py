@@ -55,3 +55,10 @@ class Registry(IRegistry):
     @cached_property
     def subject_type_to_descriptors_map(self) -> Mapping[Type[T], Collection[Descriptor[T]]]:
         return read_only(group_to_mapping(self.descriptors, key_func=lambda descriptor: type(descriptor.subject)))
+
+    def find_all_in_scope(self, scope):
+        return self.scope_to_descriptors_map.get(scope, tuple())
+
+    @cached_property
+    def scope_to_descriptors_map(self) -> Mapping[scopes.Scope, Collection[Descriptor]]:
+        return read_only(group_to_mapping(self.descriptors, key_func=attrgetter('scope')))

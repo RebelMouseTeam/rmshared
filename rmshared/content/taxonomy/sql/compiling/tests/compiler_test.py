@@ -61,19 +61,19 @@ class TestCompiler:
             core.ranges.Between(field=posts.fields.CustomField(path='score'), min_value=0, max_value=50),
             core.ranges.MoreThan(field=posts.fields.CustomField(path='score'), value=100),
         )))
-        assert self._compile_sql(tree) == "( CUSTOM_FIELD('score') BETWEEN 0 AND 50 OR CUSTOM_FIELD('score') > 100 )"
+        assert self._compile_sql(tree) == "( CUSTOM_FIELD('score') BETWEEN 0 AND 50 OR CUSTOM_FIELD('score') >= 100 )"
 
     def test_it_should_compile_any_less_than_range_filter(self, compiler: Compiler):
         tree = compiler.make_tree_from_constant_filter(core.filters.AnyRange(ranges=(
             core.ranges.LessThan(field=posts.fields.CustomField(path='numeric.field'), value=100),
         )))
-        assert self._compile_sql(tree) == "CUSTOM_FIELD('numeric.field') < 100"
+        assert self._compile_sql(tree) == "CUSTOM_FIELD('numeric.field') <= 100"
 
     def test_it_should_compile_any_more_than_range_filter(self, compiler: Compiler):
         tree = compiler.make_tree_from_constant_filter(core.filters.AnyRange(ranges=(
             core.ranges.MoreThan(field=posts.fields.CustomField(path='score.field'), value=50),
         )))
-        assert self._compile_sql(tree) == "CUSTOM_FIELD('score.field') > 50"
+        assert self._compile_sql(tree) == "CUSTOM_FIELD('score.field') >= 50"
 
     def test_it_should_compile_any_between_range_filter(self, compiler: Compiler):
         tree = compiler.make_tree_from_constant_filter(core.filters.AnyRange(ranges=(
