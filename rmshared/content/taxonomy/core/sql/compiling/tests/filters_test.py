@@ -94,7 +94,7 @@ class TestFilters:
         tree = filters_.make_tree_from_filter(filter_)
         compiled = list(tree.compile())
 
-        assert compiled == ['(', 'posts.created_at', 'BETWEEN', "'2024-01-01'", 'AND', "'2024-12-31'", 'OR', 'posts.score', '>', '500', ')']
+        assert compiled == ['(', 'posts.created_at', 'BETWEEN', "'2024-01-01'", 'AND', "'2024-12-31'", 'OR', 'posts.score', '>=', '500', ')']
         assert descriptors.get_field_alias.call_args_list == [call(created_field), call(score_field)]
         assert descriptors.is_badge_field.call_args_list == [call(created_field), call(score_field)]
         assert descriptors.is_single_value_field.call_args_list == [call(created_field), call(score_field)]

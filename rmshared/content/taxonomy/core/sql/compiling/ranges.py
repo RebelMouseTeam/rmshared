@@ -123,10 +123,10 @@ class Ranges(IRanges[ranges.Range]):
             return operations.make_between_operation(min_value, max_value)
 
         def make_less_than_operation(self, operations, value):
-            return operations.make_less_than_operation(value)
+            return operations.make_less_than_or_equal_operation(value)
 
         def make_more_than_operation(self, operations, value):
-            return operations.make_more_than_operation(value)
+            return operations.make_more_than_or_equal_operation(value)
 
         def connect_expressions(self, expressions):
             return compiling.logical.Disjunction(expressions, parenthesis='()')

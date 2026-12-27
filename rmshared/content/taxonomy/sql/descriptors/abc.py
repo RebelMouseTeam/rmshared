@@ -24,3 +24,7 @@ class IRegistry(metaclass=ABCMeta):
     @abstractmethod
     def find_all(self, subject_type: Type[T]) -> Iterable[Descriptor[T]]:
         ...
+
+    @abstractmethod
+    def find_all_in_scope(self, scope: scopes.Scope) -> Iterable[Descriptor]:
+        ...
