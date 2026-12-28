@@ -191,6 +191,14 @@ class Interpreter(visitors.Interpreter, ContextManager):
         range_ = self.context.filters.make_return_between_range(field, min_value, max_value)
         return self.context.filters.make_return_any_range_filter(ranges=(range_,))
 
+    @sql.parsing.lark.visit_children
+    def taxonomy_filter_not_between(self, field: Tree, min_value: Tree, max_value: Tree) -> F:
+        field = self.visit(field)
+        min_value = self.visit(min_value)
+        max_value = self.visit(max_value)
+        range_ = self.context.filters.make_return_between_range(field, min_value, max_value)
+        return self.context.filters.make_return_no_ranges_filter(ranges=(range_,))
+
     @sql.parsing.lark.visit_rules
     def taxonomy_filter_less_than(self, field: Tree, value: Tree) -> F:
         field = self.visit(field)
@@ -199,11 +207,25 @@ class Interpreter(visitors.Interpreter, ContextManager):
         return self.context.filters.make_return_any_range_filter(ranges=(range_,))
 
     @sql.parsing.lark.visit_rules
+    def taxonomy_filter_not_less_than(self, field: Tree, value: Tree) -> F:
+        field = self.visit(field)
+        value = self.visit(value)
+        range_ = self.context.filters.make_return_less_than_range(field, value=value)
+        return self.context.filters.make_return_no_ranges_filter(ranges=(range_,))
+
+    @sql.parsing.lark.visit_rules
     def taxonomy_filter_more_than(self, field: Tree, value: Tree) -> F:
         field = self.visit(field)
         value = self.visit(value)
         range_ = self.context.filters.make_return_more_than_range(field, value=value)
         return self.context.filters.make_return_any_range_filter(ranges=(range_,))
+
+    @sql.parsing.lark.visit_rules
+    def taxonomy_filter_not_more_than(self, field: Tree, value: Tree) -> F:
+        field = self.visit(field)
+        value = self.visit(value)
+        range_ = self.context.filters.make_return_more_than_range(field, value=value)
+        return self.context.filters.make_return_no_ranges_filter(ranges=(range_,))
 
     @classmethod
     def _make_sequence(cls, factory: Callable[[Any], T], values: Iterable[Any]) -> Sequence[T]:

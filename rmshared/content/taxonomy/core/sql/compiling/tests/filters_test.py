@@ -113,7 +113,7 @@ class TestFilters:
         tree = filters_.make_tree_from_filter(filter_)
         compiled = list(tree.compile())
 
-        assert compiled == ['posts.view_count', '>=', '100', ' ', 'AND', 'posts.engagement_score', '>=', '10']
+        assert compiled == ['NOT', 'posts.view_count', '<=', '100', ' ', 'AND', 'NOT', 'posts.engagement_score', '<=', '10']
         assert descriptors.get_field_alias.call_args_list == [call(view_field), call(engagement_field)]
         assert descriptors.is_badge_field.call_args_list == [call(view_field), call(engagement_field)]
         assert descriptors.is_single_value_field.call_args_list == [call(view_field), call(engagement_field)]

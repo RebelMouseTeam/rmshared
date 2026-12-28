@@ -136,10 +136,10 @@ class Ranges(IRanges[ranges.Range]):
             return operations.make_not_between_operation(min_value, max_value)
 
         def make_less_than_operation(self, operations, value):
-            return operations.make_more_than_or_equal_operation(value)
+            return compiling.logical.Negation(operations.make_less_than_or_equal_operation(value))
 
         def make_more_than_operation(self, operations, value):
-            return operations.make_less_than_or_equal_operation(value)
+            return compiling.logical.Negation(operations.make_more_than_or_equal_operation(value))
 
         def connect_expressions(self, expressions):
             return compiling.logical.Conjunction(expressions)

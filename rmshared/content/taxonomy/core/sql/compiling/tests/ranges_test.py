@@ -60,7 +60,7 @@ class TestRanges:
         compiled_not = list(tree_not.compile())
 
         assert compiled == ['posts.view_count', '<=', '1000']
-        assert compiled_not == ['posts.view_count', '>=', '1000']
+        assert compiled_not == ['NOT', 'posts.view_count', '<=', '1000']
         assert descriptors.get_field_alias.call_args_list == [call(field), call(field)]
 
     def test_it_should_compile_more_than_range(self, ranges_: Ranges, descriptors: Mock | IDescriptors):
@@ -77,7 +77,7 @@ class TestRanges:
         compiled_not = list(tree_not.compile())
 
         assert compiled == ['posts.popularity_score', '>=', '500']
-        assert compiled_not == ['posts.popularity_score', '<=', '500']
+        assert compiled_not == ['NOT', 'posts.popularity_score', '>=', '500']
         assert descriptors.get_field_alias.call_args_list == [call(field), call(field)]
 
     def test_it_should_compile_multiple_range_types(self, ranges_: Ranges, descriptors: Mock | IDescriptors):
