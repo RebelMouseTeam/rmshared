@@ -91,13 +91,13 @@ class TestCompiler:
         tree = compiler.make_tree_from_constant_filter(core.filters.NoRanges(ranges=(
             core.ranges.LessThan(field=posts.fields.CustomField(path='min.threshold'), value=100),
         )))
-        assert self._compile_sql(tree) == "CUSTOM_FIELD('min.threshold') >= 100"
+        assert self._compile_sql(tree) == "NOT CUSTOM_FIELD('min.threshold') <= 100"
 
     def test_it_should_compile_no_more_than_ranges_filter(self, compiler: Compiler):
         tree = compiler.make_tree_from_constant_filter(core.filters.NoRanges(ranges=(
             core.ranges.MoreThan(field=posts.fields.CustomField(path='max.threshold'), value=50),
         )))
-        assert self._compile_sql(tree) == "CUSTOM_FIELD('max.threshold') <= 50"
+        assert self._compile_sql(tree) == "NOT CUSTOM_FIELD('max.threshold') >= 50"
 
     def test_it_should_compile_no_value_labels_filter_single(self, compiler: Compiler):
         tree = compiler.make_tree_from_constant_filter(core.filters.NoLabels(labels=(
